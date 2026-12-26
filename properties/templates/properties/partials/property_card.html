@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ property.title }} | Haven Realty</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Property Card Container -->
+    <main class="section-pad">
+        <div class="container">
+
+            <div class="property-card h-100">
+
+                <!-- Property Image and Details Link -->
+                <a href="{% url 'property_detail' property.slug %}" class="property-photo">
+
+                    {% with photo=property.primary_image %}
+                        {% if photo %}
+                            <img src="{{ photo.image.url }}" alt="{{ property.title }}">
+                        {% else %}
+                            <div class="photo-placeholder">Haven Realty</div>
+                        {% endif %}
+                    {% endwith %}
+
+                    <!-- Property Status -->
+                    <span class="status-pill">
+                        {{ property.get_status_display }}
+                    </span>
+
+                </a>
+
+                <!-- Property Information -->
+                <div class="property-card-body">
+
+                    <!-- Property Price -->
+                    <div class="property-price">
+                        ₹{{ property.price|floatformat:0 }}
+                    </div>
+
+                    <!-- Property Title -->
+                    <h3>
+                        <a href="{% url 'property_detail' property.slug %}">
+                            {{ property.title }}
+                        </a>
+                    </h3>
+
+                    <!-- Property Location -->
+                    <p class="muted mb-3">
+                        {{ property.city }}, {{ property.state }}
+                    </p>
+
+                    <!-- Property Features -->
+                    <div class="property-meta">
+                        <span>{{ property.bedrooms }} beds</span>
+                        <span>{{ property.bathrooms }} baths</span>
+                        <span>{{ property.square_feet }} sq.ft.</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
