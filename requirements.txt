@@ -1,6 +1,5 @@
 # Python packages required to install and run this Django project.
 Django==5.2.20
-mysqlclient==2.2.7
-Pillow>=10.0
+mysqlclient>=2.2.7,<3.0
+Pillow>=11.0
 python-dotenv>=1.0
-djangorestframework>=3.15
